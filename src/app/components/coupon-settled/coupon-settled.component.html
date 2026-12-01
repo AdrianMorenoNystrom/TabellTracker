@@ -6,6 +6,6 @@
           <p>{{ next?.status === 'open' ? 'Du visar en tidigare omgång.' : 'Nästa kupong visas automatiskt när den är spelbar.' }}</p>
         </div>
         <div class="settled-actions">
-          <button type="button" [class.secondary]="!!next" (click)="!loading && openRecap.emit()" [disabled]="!draw.round_id" [attr.aria-disabled]="loading || !draw.round_id" [attr.aria-busy]="loading">{{ loading ? 'Hämtar recap…' : 'Visa recap' }}</button>
+          <button stButton [variant]="next ? 'outline' : 'primary'" type="button" [class.secondary]="!!next" (click)="!loading && openRecap.emit()" [disabled]="!draw.round_id" [attr.aria-disabled]="loading || !draw.round_id" [attr.aria-busy]="loading">{{ loading ? 'Hämtar recap…' : 'Visa recap' }}</button>
         </div>
       </section>

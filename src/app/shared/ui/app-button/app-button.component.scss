@@ -1,0 +1,30 @@
+@use '../../../../styles/components' as ui;
+@use '../../../../styles/tokens' as tokens;
+
+:host {
+  @include tokens.theme;
+  @include ui.control;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--st-space-2);
+  padding: var(--st-space-2) var(--st-space-3);
+  border: 1px solid var(--st-control-border);
+  background: var(--st-surface);
+  color: var(--st-primary);
+  font-family: var(--st-font-family, Arial, sans-serif);
+  font-size: var(--st-font-button, 14px);
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+}
+:host([data-variant='primary']) { background: var(--st-primary); border-color: var(--st-primary); color: var(--st-on-primary); }
+:host([data-variant='quiet']) { background: transparent; border-color: transparent; }
+@media (hover: hover) {
+  :host(:hover:not(:disabled)) { background: var(--st-surface-alt); }
+  :host([data-variant='primary']:hover:not(:disabled)) { background: var(--st-primary-hover); }
+}
+:host(:active:not(:disabled)) { background: var(--st-disabled); }
+:host([data-variant='primary']:active:not(:disabled)) { background: var(--st-primary-pressed); }
+:host(:focus-visible) { @include ui.focus; }
+:host(:disabled) { background: var(--st-disabled); border-color: var(--st-border); color: var(--st-disabled-text); cursor: default; }

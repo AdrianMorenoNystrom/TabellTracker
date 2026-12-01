@@ -1,0 +1,458 @@
+@use './app-shell';
+@use './legacy';
+@use './views/CouponView';
+@use './views/TableView';
+@use './views/RoundsView';
+@use './views/DataView';
+@use './views/TotalScoreView';
+@use './views/ProfileView';
+@use './views/ImagesView';
+@use './views/OverviewView';
+@use './views/ColorsView';
+@use './views/SettledView';
+@use './views/StoryView';
+@use './controls';
+:root {
+  --primary-color: var(--primary);
+  --secondary-color: var(--primary-fg);
+  --page-background: var(--surface-base);
+  font:
+    16px Arial,
+    Helvetica,
+    sans-serif;
+  color: var(--surface-fg);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--surface-base);
+  color: var(--surface-fg);
+  font-family: 'Phudu', Arial, sans-serif;
+}
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+p {
+  margin: 0.75em 0;
+}
+a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  min-height: 44px;
+}
+button:disabled {
+  cursor: default;
+}
+input,
+select,
+textarea {
+  border: 1px solid var(--stroke-high);
+  padding: 8px;
+  min-height: 44px;
+  max-width: 100%;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+.theme-stryktipset-light {
+  font-family: Arial, Helvetica, sans-serif;
+}
+.navbar {
+  height: 64px;
+  display: flex;
+  align-items: center;
+}
+.navbar .actions {
+  flex-wrap: nowrap;
+}
+.navbar .actions a {
+  color: white;
+  text-decoration: none;
+  min-width: 64px;
+  text-align: center;
+  padding: 12px 16px;
+  border-bottom: 3px solid transparent;
+  font:
+    14px Arial,
+    sans-serif;
+}
+.navbar .actions .active-link {
+  border-bottom-color: white;
+  font-weight: 700;
+}
+.navbar .brand {
+  cursor: pointer;
+}
+.navbar .account {
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  background: var(--surface-standard);
+  display: grid;
+  place-items: center;
+  color: var(--primary);
+}
+.navbar .avatar {
+  width: 44px;
+  height: 44px;
+  font:
+    700 24px Arial,
+    sans-serif;
+}
+.account-menu {
+  position: relative;
+}
+.account-menu [role='menu'] {
+  position: absolute;
+  right: 0;
+  top: 50px;
+  min-width: 140px;
+  background: var(--surface-standard);
+  padding: 8px;
+  z-index: 10;
+  box-shadow: 0 2px 8px #0003;
+}
+.account-menu [role='menu'] button {
+  color: var(--surface-fg);
+  width: 100%;
+  padding: 8px;
+}
+.mat-card {
+  background: var(--surface-standard);
+  border: 1px solid var(--stroke-medium);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.mat-card-header,
+.mat-card-content {
+  padding: 16px;
+}
+.mat-card-header {
+  display: flex;
+  flex-direction: column;
+}
+.mat-card-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+.mat-card-subtitle {
+  margin: 0;
+  color: var(--surface-fg-muted);
+}
+.mat-card-actions,
+.mat-dialog-actions,
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+}
+.mat-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.mat-table th,
+.mat-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--stroke-medium);
+  text-align: left;
+}
+.mat-table thead {
+  font-size: 14px;
+}
+.mat-table tbody tr {
+  cursor: pointer;
+}
+.mat-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.icon {
+  display: inline-block;
+  min-width: 1em;
+  text-align: center;
+}
+.spinner {
+  display: block;
+  margin: 24px auto;
+  width: 42px;
+  height: 42px;
+  border: 4px solid var(--stroke-medium);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+.view-CouponView .tips > div {
+  display: block;
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+.view-OverviewView .prediction {
+  width: 100%;
+  min-width: 0;
+}
+.app-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  background: var(--surface-standard);
+  color: var(--surface-fg);
+  border: 0;
+  max-width: calc(100vw - 16px);
+  max-height: 92dvh;
+  width: 600px;
+  padding: 20px;
+  overflow: auto;
+}
+.app-dialog::backdrop {
+  background: var(--layer-inverted);
+}
+.dialog-overview {
+  width: 560px;
+  padding: 0;
+  max-width: 100vw;
+  max-height: 100dvh;
+}
+.dialog-colors {
+  width: 400px;
+  padding: 0;
+}
+.dialog-profile {
+  width: 760px;
+}
+.dialog-round-images {
+  width: 680px;
+}
+.dialog-round-details {
+  width: 480px;
+}
+.dialog-content {
+  overflow: auto;
+}
+.round-detail-players {
+  list-style: none;
+  padding: 0;
+}
+.round-detail-players li {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+}
+.app-dialog label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 0;
+}
+.app-dialog textarea {
+  width: 100%;
+}
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.form-row label {
+  flex: 1;
+  min-width: 100px;
+}
+.player-form-row {
+  display: grid;
+  grid-template-columns: minmax(70px, 1fr) 90px auto 44px;
+  align-items: end;
+  gap: 8px;
+  border-bottom: 1px solid var(--stroke-medium);
+  padding: 8px 0;
+}
+.player-form-row input {
+  width: 100%;
+}
+.view-ColorsView label {
+  flex-direction: row;
+}
+.access {
+  max-width: 34rem;
+  margin: 3rem auto;
+  padding: 24px;
+  line-height: 1.6;
+}
+.access.login {
+  max-width: 420px;
+}
+.access label {
+  display: block;
+  margin: 18px 0 6px;
+}
+.access input {
+  width: 100%;
+}
+.access form > button {
+  width: 100%;
+  margin-top: 24px;
+}
+.access [role='alert'],
+.admin-page [role='alert'] {
+  color: var(--surface-fg-important);
+}
+.admin-page {
+  max-width: 650px;
+  margin: 24px auto;
+  padding: 16px;
+}
+.admin-page section {
+  border: 1px solid var(--stroke-medium);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+}
+.admin-page p {
+  line-height: 1.5;
+}
+.admin-page button {
+  margin: 4px;
+}
+.admin-page label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.rotation {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  display: grid;
+  gap: 8px;
+}
+.rotation li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--stroke-medium);
+  border-left: 4px solid;
+  border-radius: 9px;
+  background: var(--surface-base);
+}
+.rotation strong {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.rotation-status {
+  display: block;
+  min-height: 20px;
+}
+.article-container {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 16px;
+}
+.article-detail-card {
+  background: var(--surface-standard);
+  border: 1px solid var(--stroke-medium);
+  border-radius: 12px;
+  padding: 24px;
+}
+.article-body {
+  white-space: pre-wrap;
+  line-height: 1.7;
+  margin: 20px 0;
+}
+.preview-tools {
+  padding: 16px;
+  background: var(--attention-variant);
+  font:
+    14px Arial,
+    sans-serif;
+}
+.preview-tools button {
+  min-height: 44px;
+  padding: 8px 12px;
+  margin: 4px;
+  border: 1px solid var(--primary);
+  background: var(--surface-standard);
+  color: var(--primary);
+}
+@media (max-width: 992px) {
+  .navbar {
+    height: auto;
+    min-height: 64px;
+  }
+  .navbar .actions {
+    width: auto;
+  }
+}
+@media (max-width: 600px) {
+  .navbar .actions {
+    width: 100%;
+  }
+  .navbar .actions a {
+    min-width: 0;
+    flex: 1;
+    padding-inline: 8px;
+  }
+  .navbar .brand {
+    font-size: clamp(22px, 7.5vw, 32px);
+  }
+  .app-dialog.dialog-profile {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: 12px;
+  }
+  .player-form-row {
+    grid-template-columns: minmax(70px, 1fr) 70px 90px 44px;
+    gap: 4px;
+  }
+  .admin-page section {
+    padding: 14px;
+  }
+  .toggle-group button {
+    padding: 8px;
+  }
+}

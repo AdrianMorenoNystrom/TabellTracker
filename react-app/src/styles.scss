@@ -1,0 +1,5 @@
+@use 'sass:meta';
+@layer theme, base, legacy, components, utilities;
+@layer legacy {
+  @include meta.load-css('./app-styles');
+}

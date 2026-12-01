@@ -1,0 +1,62 @@
+.view-SettledView {
+  * {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+  }
+
+  h2,
+  p {
+    margin: 0;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    color: var(--surface-fg-muted);
+  }
+
+  .settled-panel {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 22px 18px;
+    margin: 10px 0;
+    background: var(--surface-base);
+    border: 1px solid var(--stroke-medium);
+    border-top: 3px solid var(--primary);
+  }
+
+  .settled-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #e0e9ef;
+    color: var(--primary);
+    font-size: 22px;
+  }
+
+  .settled-copy {
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .settled-copy h2 {
+    font-size: 21px;
+    color: var(--primary);
+    margin: 4px 0;
+  }
+
+  .settled-copy > p:last-child {
+    margin: 4px 0 0;
+    color: var(--surface-fg-muted);
+    font-size: 13px;
+  }
+
+  .settled-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}

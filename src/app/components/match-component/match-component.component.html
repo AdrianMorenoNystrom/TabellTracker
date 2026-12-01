@@ -1,7 +1,7 @@
 <main class="coupon">
   <header>
     <div><h1>Stryktipset</h1><p class="eyebrow">{{ connection }}</p></div>
-    <button class="overview-button" (click)="openOverview()" [disabled]="loading || !draw || events.length !== 13 || saving || drafts.size > 0">Översikt</button>
+    <button stButton variant="primary" class="overview-button" (click)="openOverview()" [disabled]="loading || !draw || events.length !== 13 || saving || drafts.size > 0">Översikt</button>
     <div class="refresh-tools">
       @if (draw && events.length && !settled) {
         <div class="fetch-status" aria-live="polite">
@@ -14,7 +14,7 @@
           }
         </div>
       }
-      <button class="secondary" (click)="refresh()" [disabled]="refreshing || now < refreshAfter">
+      <button stButton variant="outline" class="secondary" (click)="refresh()" [disabled]="refreshing || now < refreshAfter">
         {{ refreshing ? 'Hämtar…' : 'Uppdatera' }}
       </button>
     </div>
@@ -47,7 +47,7 @@
     @if (draw.status === 'draft' && !locked) { <p class="banner">Kupongen har inte öppnat ännu.</p> }
     @if (stale) { <p class="banner">Senast sparade uppgifter visas. Senaste hämtning: {{ time(draw.retrieved_at) }}.</p> }
     <section class="team-status" [class.finished]="settled && !adminMode" aria-labelledby="team-status-title">
-      <div class="team-heading"><h2 id="team-status-title">Lagets rader</h2><button class="text-button" (click)="openColors()">Färger</button></div>
+      <div class="team-heading"><h2 id="team-status-title">Lagets rader</h2><button stButton variant="quiet" class="text-button" (click)="openColors()">Färger</button></div>
       <div class="player-statuses" aria-live="polite">
         @for (player of players; track player.id) {
           @let state = settled ? 'Rättad' : rowState(player.id);
@@ -58,7 +58,7 @@
             </div>
             <span class="row-state" [class.complete]="state === 'Rad klar ✓'">{{ state }}</span>
             @if (adminMode && auth.isUserAdminSnapshot() && locked) {
-              <button class="text-button" (click)="beginCorrection(player.id)">Korrigera tips</button>
+              <button stButton variant="quiet" class="text-button" (click)="beginCorrection(player.id)">Korrigera tips</button>
             }
           </div>
         }
@@ -86,7 +86,7 @@
           <span class="tips-label">Tecken</span>
           <div class="tips">
             @for (sign of signs; track sign) {
-              <button [class.chosen]="pick(event).includes(sign)" [disabled]="disabled(event,sign)"
+              <button stBetButton [sign]="sign" [selected]="pick(event).includes(sign)" [class.chosen]="pick(event).includes(sign)" [disabled]="disabled(event,sign)"
                 [attr.aria-pressed]="pick(event).includes(sign)" [attr.aria-label]="'Match ' + event.event_number + ', tecken ' + sign"
                 (click)="toggle(event,sign)">{{ sign }}</button>
             }
@@ -116,11 +116,11 @@
                 }
               </div>
             </div>
-            <button class="text-button clear" [style.visibility]="pick(event) && canEdit(event) ? 'visible' : 'hidden'"
+            <button stButton variant="quiet" class="text-button clear" [style.visibility]="pick(event) && canEdit(event) ? 'visible' : 'hidden'"
               [attr.aria-label]="'Rensa tips för match ' + event.event_number" (click)="toggle(event,'')">Rensa</button>
           </div>
           @if (adminMode && auth.isUserAdminSnapshot() && locked) {
-            <button class="text-button result-edit" (click)="correctingResult = event.event_number">Korrigera resultat</button>
+            <button stButton variant="quiet" class="text-button result-edit" (click)="correctingResult = event.event_number">Korrigera resultat</button>
           }
         </article>
       }
@@ -131,7 +131,7 @@
           @if (owner(event) === correctingPlayer) {
             <div class="data-row tips"><span>Match {{ event.event_number }}</span>
               @for (sign of signs; track sign) {
-                <button [class.chosen]="(correction[event.event_number] || '').includes(sign)"
+                <button stBetButton [sign]="sign" [selected]="(correction[event.event_number] || '').includes(sign)" [class.chosen]="(correction[event.event_number] || '').includes(sign)"
                   [attr.aria-pressed]="(correction[event.event_number] || '').includes(sign)"
                   [attr.aria-label]="'Korrigera match ' + event.event_number + ', tecken ' + sign"
                   [disabled]="!(correction[event.event_number] || '').includes(sign) && (correction[event.event_number] || '').length >= 2"
@@ -140,16 +140,16 @@
             </div>
           }
         }
-        <button (click)="saveCorrection()">Spara korrigeringen</button>
-        <button class="secondary" (click)="correctingPlayer = null">Avbryt</button>
+        <button stButton variant="primary" (click)="saveCorrection()">Spara korrigeringen</button>
+        <button stButton variant="outline" class="secondary" (click)="correctingPlayer = null">Avbryt</button>
       </section>
     }
     @if (correctingResult !== null) {
       <section class="correction"><h2>Korrigera resultat för match {{ correctingResult }}</h2>
         <label>Officiellt tecken <select [(ngModel)]="resultSign">@for (sign of signs; track sign) { <option>{{ sign }}</option> }</select></label>
         <label>Orsak <input [(ngModel)]="resultReason" placeholder="Ange källa och orsak till korrigeringen"></label>
-        <button (click)="saveResult()" [disabled]="resultReason.trim().length < 5">Spara resultat</button>
-        <button class="secondary" (click)="correctingResult = null">Avbryt</button>
+        <button stButton variant="primary" (click)="saveResult()" [disabled]="resultReason.trim().length < 5">Spara resultat</button>
+        <button stButton variant="outline" class="secondary" (click)="correctingResult = null">Avbryt</button>
       </section>
     }
   } @else if (!loading) { <p>Ingen kupong ännu.</p> }

@@ -12,10 +12,13 @@ import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { CouponOverviewComponent, CouponOverviewData } from '../coupon-overview/coupon-overview.component';
 import { PlayerColorsComponent } from '../player-colors/player-colors.component';
 import { CouponSettledComponent } from '../coupon-settled/coupon-settled.component';
+import { BetButtonComponent } from '../../shared/ui/bet-button/bet-button.component';
+import { AppButtonComponent } from '../../shared/ui/app-button/app-button.component';
+import { BET_SIGNS } from '../../shared/ui/ui.types';
 
 @Component({
   standalone: true, selector: 'app-match-component',
-  imports: [CommonModule, FormsModule, CouponSettledComponent],
+  imports: [CommonModule, FormsModule, CouponSettledComponent, BetButtonComponent, AppButtonComponent],
   templateUrl: './match-component.component.html',
   styleUrl: './match-component.component.scss',
 })
@@ -29,7 +32,7 @@ export class MatchComponentComponent implements OnInit {
   private dialog = inject(MatDialog);
   private overview?: MatDialogRef<CouponOverviewComponent>;
   private colorsDialog?: MatDialogRef<PlayerColorsComponent>;
-  readonly signs = ['1', 'X', '2'];
+  readonly signs = BET_SIGNS;
   draws: LiveDraw[] = [];
   draw: LiveDraw | null = null;
   selected: number | null = null;

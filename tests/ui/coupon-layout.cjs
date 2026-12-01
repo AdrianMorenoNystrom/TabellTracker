@@ -91,6 +91,7 @@ const path = require('node:path');
   const report = [];
   // Colours are local preferences, persisted across reloads and shared by each display.
   const standardColours = await page.locator('.player-label').evaluateAll(labels=>labels.map(el=>getComputedStyle(el).borderLeftColor));
+  assert.equal(await page.locator('article.match .tips > button[stBetButton]').count(),39,'existing grid keeps 39 native sign buttons');
   assert.equal(new Set(standardColours).size,4,'four distinct default player colours');
   await page.setViewportSize({width:320,height:667});
   await page.getByRole('button',{name:'Färger',exact:true}).click();
@@ -147,6 +148,19 @@ const path = require('node:path');
     if ([320,390,1440].includes(width)) await page.screenshot({path:path.join(directory,`coupon-${width}-viewport.png`)});
   }
   // A compact read-only snapshot is accessible at mobile and desktop sizes.
+  await page.setViewportSize({width:1440,height:1000});
+  const chosenButton = page.getByRole('button',{name:'Match 1, tecken 1',exact:true});
+  await chosenButton.hover();
+  assert.equal(await chosenButton.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(0, 53, 98)','selected hover');
+  await page.mouse.down();
+  assert.equal(await chosenButton.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(0, 42, 80)','selected pressed');
+  // Releasing outside the button must not change the saved fixture.
+  await page.mouse.move(0,0);await page.mouse.up();
+  await page.keyboard.press('Tab');await chosenButton.focus();
+  assert.ok(await chosenButton.evaluate(el=>parseFloat(getComputedStyle(el).outlineWidth)>=2),'visible keyboard focus');
+  const foreignChosen = page.getByRole('button',{name:'Match 2, tecken 1',exact:true});
+  assert.ok(await foreignChosen.isDisabled());
+  assert.equal(await foreignChosen.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(0, 64, 119)','disabled saved selections remain legible');
   for (const [width,height] of [[320,667],[390,844],[1440,1000]]) {
     await page.setViewportSize({width,height});
     await page.getByRole('button',{name:'Översikt',exact:true}).click();
@@ -155,6 +169,8 @@ const path = require('node:path');
     await page.waitForFunction(() => [...document.querySelectorAll('.mat-mdc-dialog-container, .mat-mdc-dialog-surface')]
       .every(el => getComputedStyle(el).opacity === '1' && el.getAnimations().every(animation => animation.playState === 'finished')));
     assert.equal(await overview.locator('tbody tr').count(),13);
+    assert.equal(await overview.locator('span[stBetPrediction]').count(),39,'overview uses the shared non-interactive signs');
+    assert.ok(await overview.locator('span[stBetPrediction]').evaluateAll(signs=>signs.every(sign=>Math.abs(sign.getBoundingClientRect().height-28)<1)),'overview keeps compact sign height');
     assert.equal(await overview.locator('.selected').count(),9);
     assert.ok((await overview.innerText()).includes('7 matcher saknar tips'));
     assert.ok(await overview.evaluate(el=>el.scrollWidth<=el.clientWidth));
