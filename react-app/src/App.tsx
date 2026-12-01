@@ -32,6 +32,9 @@ const AuthContext = createContext({
 const DataView = lazy(() =>
   import('./views/DataView').then((module) => ({ default: module.DataView })),
 );
+const LeagueBattlePage = lazy(() =>
+  import('./pages/LeagueBattlePage').then((module) => ({ default: module.LeagueBattlePage })),
+);
 const Admin = lazy(() => import('./pages/Admin').then((module) => ({ default: module.Admin })));
 const ArticleDetail = lazy(() =>
   import('./pages/Articles').then((module) => ({ default: module.ArticleDetail })),
@@ -89,6 +92,7 @@ function Header() {
         <nav className="actions">
           {[
             ['/', 'Kupong'],
+            ['/ligakampen', 'Ligakampen'],
             ['/data', 'Data'],
             ['/tabell', 'Tabell'],
             ...(auth.admin ? [['/admin', 'Admin']] : []),
@@ -238,6 +242,14 @@ export function App({ client }: { client: ReturnType<typeof createSupabaseClient
                         <RoundsView />
                       </section>
                     </main>
+                  </Protected>
+                }
+              />
+              <Route
+                path="/ligakampen"
+                element={
+                  <Protected>
+                    <LeagueBattlePage />
                   </Protected>
                 }
               />

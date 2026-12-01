@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Card, CardContent } from '@svenskaspel/ui/react/card';
 import { SelectControl, SelectOption } from '../components/ui';
 import { avatarColor } from '../../../src/app/utils/avatar-color';
 import { boardStats, rate, type prepareHistory } from './statistics';
 import type { ExperienceData } from './types';
 import { LeagueDetails } from './LeagueDetails';
+import { useSeasonFilter } from './hooks';
 
 export function Board({
   data,
@@ -13,7 +14,7 @@ export function Board({
   data: ExperienceData;
   prepared: ReturnType<typeof prepareHistory>;
 }) {
-  const [season, setSeason] = useState('all');
+  const [season, setSeason] = useSeasonFilter(prepared.histories.map((h) => h.season));
   const histories = useMemo(
     () => prepared.histories.filter((h) => season === 'all' || h.season.id === Number(season)),
     [prepared, season],

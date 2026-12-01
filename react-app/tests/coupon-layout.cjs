@@ -458,7 +458,7 @@ const path = require('node:path');
     () =>
       document
         .querySelectorAll('article.match')[6]
-        .querySelector('button')
+        .querySelector('.tips button')
         .getAttribute('aria-checked') === 'true',
   );
   await page.waitForFunction(() =>

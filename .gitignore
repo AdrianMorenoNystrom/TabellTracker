@@ -44,3 +44,5 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+supabase/functions/.env

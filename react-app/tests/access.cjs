@@ -9,6 +9,13 @@ const { browser, device } = require('./fixture.cjs');
     await page.goto(base);
     await page.getByRole('heading', { name: 'Välkommen till Stryktipstabellen' }).waitFor();
     assert.equal(d.requests.filter((r) => r.endpoint === 'signup').length, 0);
+    await page.goto(base + 'ligakampen');
+    await page.getByRole('heading', { name: 'Välkommen till Stryktipstabellen' }).waitFor();
+    assert.equal(
+      await page.locator('#ligakampen').count(),
+      0,
+      'league history requires membership',
+    );
     await page.goto(base + 'join/personal-invite');
     await page
       .getByText('Din personliga inbjudan aktiverar den här webbläsaren.', { exact: true })

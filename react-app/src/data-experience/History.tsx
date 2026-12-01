@@ -1,15 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Action, SelectControl, SelectOption } from '../components/ui';
-import { useCompact, useScrollFrames } from './hooks';
+import { useCompact, useScrollFrames, useSeasonFilter } from './hooks';
 import { rate } from './statistics';
 import type { Person, SeasonHistory } from './types';
 import { avatarColor } from '../../../src/app/utils/avatar-color';
 
 export function History({ histories, players }: { histories: SeasonHistory[]; players: Person[] }) {
-  const [seasonId, setSeasonId] = useState(
-    () => histories.find((h) => h.season.isCurrent)?.season.id ?? histories.at(-1)?.season.id,
-  );
-  const history = histories.find((h) => h.season.id === seasonId) ?? histories.at(-1);
+  const [seasonId, setSeasonId] = useSeasonFilter(histories.map((h) => h.season));
+  const history = histories.find((h) => h.season.id === Number(seasonId));
   const compact = useCompact();
   const [index, setIndex] = useState(compact ? (history?.frames.length ?? 1) - 1 : 0),
     [follow, setFollow] = useState(!compact);
@@ -51,7 +49,7 @@ export function History({ histories, players }: { histories: SeasonHistory[]; pl
               aria-label="Säsong för historiken"
               value={history.season.id}
               onChange={(e) => {
-                setSeasonId(Number(e.target.value));
+                setSeasonId(e.target.value);
                 setIndex(0);
                 setFollow(false);
               }}

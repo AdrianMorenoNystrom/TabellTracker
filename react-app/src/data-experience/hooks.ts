@@ -3,6 +3,17 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { loadExperience } from './repository';
 import { realtimeId } from '../core/realtime-id';
 import type { ExperienceData } from './types';
+import type { Season } from '../../../src/app/interfaces/season';
+import { latestSeason } from '../core/seasons';
+
+export function useSeasonFilter(seasons: Season[]) {
+  const [selected, setSelected] = useState<string | null>(null);
+  const season =
+    selected !== null && (selected === 'all' || seasons.some((s) => String(s.id) === selected))
+      ? selected
+      : String(latestSeason(seasons)?.id ?? 'all');
+  return [season, setSelected] as const;
+}
 
 export function useExperience(client: SupabaseClient) {
   const [data, setData] = useState<ExperienceData | null>(null),
@@ -34,7 +45,14 @@ export function useExperience(client: SupabaseClient) {
     }
     void read();
     const channel = client.channel(`data-experience-${realtimeId()}`);
-    for (const table of ['rounds', 'round_players', 'live_draws'])
+    for (const table of [
+      'rounds',
+      'round_players',
+      'live_draws',
+      'live_events',
+      'live_picks',
+      'live_results',
+    ])
       channel.on('postgres_changes', { event: '*', schema: 'public', table }, () => {
         clearTimeout(timer);
         timer = setTimeout(() => void read(), 800);

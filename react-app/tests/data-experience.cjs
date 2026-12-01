@@ -67,6 +67,20 @@ const archivedDraw = {
     await page.getByRole('heading', { name: 'Statistik', exact: true }).waitFor();
     await page.locator('.experience-board').waitFor();
     assert.equal(await page.locator('.board-player').count(), 4);
+    for (const label of [
+      'Period för statistikboarden',
+      'Säsong för historiken',
+      'Period för rivaliteter',
+    ])
+      assert.equal(
+        await page.getByRole('combobox', { name: label, exact: true }).inputValue(),
+        '2',
+        `${label} defaults to latest season`,
+      );
+    assert.ok(
+      (await page.locator('.board-player-heading').innerText()).includes('6 registrerade omgångar'),
+    );
+    assert.equal(await page.locator('#ligakampen').count(), 0, 'Ligakampen has its own page');
     assert.equal(await page.getByText('Fördjupning', { exact: true }).count(), 0);
     assert.equal(await page.locator('.league-details[open]').count(), 0);
     const requestsAfterLoad = reads.length;
@@ -129,7 +143,7 @@ const archivedDraw = {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.waitForTimeout(500);
     await page.locator('#tipp-dna').screenshot({ path: path.join(directory, 'klubbar-1440.png') });
-    await page.getByRole('button', { name: 'Spikar', exact: true }).click();
+    await page.locator('#tipp-dna').getByRole('button', { name: 'Spikar', exact: true }).click();
     assert.equal(await page.locator('.single-signs > div').count(), 3);
     assert.ok((await page.locator('.halves-profile').innerText()).includes('Halvgarderingar'));
     await page.getByRole('combobox', { name: 'Urval för Tipp-DNA' }).selectOption('team');

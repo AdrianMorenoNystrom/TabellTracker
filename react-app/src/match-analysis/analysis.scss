@@ -1,0 +1,188 @@
+@layer components {
+  .app-dialog.match-analysis-dialog::backdrop {
+    background: rgb(17 24 32 / 45%);
+    backdrop-filter: blur(2px);
+  }
+  .match-analysis-dialog {
+    width: min(880px, calc(100vw - 32px));
+    max-width: 880px;
+    padding: 28px;
+    color: var(--surface-fg);
+    background: var(--surface-base);
+    font-variant-numeric: tabular-nums;
+    h2,
+    h3,
+    h4,
+    p {
+      margin: 0;
+    }
+    h3 {
+      font-size: 18px;
+    }
+    h4 {
+      font-size: 13px;
+      margin: 20px 0 8px;
+    }
+    .analysis-header {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: var(--surface-base);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+    .analysis-header h2 {
+      font-size: clamp(22px, 3vw, 32px);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      margin: 8px 0;
+    }
+    .analysis-header h2 > span {
+      display: block;
+    }
+    .analysis-header p {
+      font-size: 12px;
+      color: var(--surface-fg-muted);
+    }
+    .analysis-label {
+      font-size: 12px;
+      color: var(--surface-fg-muted);
+      line-height: 1.6;
+    }
+    .analysis-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--stroke-low);
+    }
+    .analysis-body {
+      padding-top: 20px;
+      border-top: 1px solid var(--stroke-low);
+    }
+    .analysis-note,
+    .analysis-source {
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--surface-fg-muted);
+      margin-top: 20px;
+    }
+    .analysis-source {
+      border-top: 1px solid var(--stroke-low);
+      padding-top: 16px;
+      display: grid;
+      gap: 4px;
+    }
+    .analysis-source a {
+      color: inherit;
+    }
+    .analysis-status {
+      font-size: 14px;
+      line-height: 1.6;
+      padding: 20px 0;
+    }
+    .analysis-legend {
+      display: flex;
+      gap: 20px;
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+    .analysis-legend span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .analysis-legend i {
+      width: 18px;
+      height: 5px;
+      background: var(--primary);
+    }
+    .analysis-legend span:last-child i {
+      background: var(--surface-fg-muted);
+    }
+    .analysis-market-row {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) 150px;
+      gap: 16px;
+      align-items: center;
+      padding: 20px 0;
+      border-top: 1px solid var(--stroke-low);
+    }
+    .analysis-market-bars > div {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 5px;
+      padding: 5px 0;
+      font-size: 12px;
+    }
+    .analysis-market-bars i {
+      grid-column: 1/-1;
+      min-width: 0;
+      height: 6px;
+      background: var(--primary);
+      transition: width 250ms ease;
+    }
+    .analysis-market-bars > div:last-child i {
+      background: var(--surface-fg-muted);
+    }
+    .analysis-market-numbers {
+      display: grid;
+      gap: 12px;
+      font-size: 11px;
+    }
+    .analysis-market-numbers strong {
+      display: block;
+      font-size: 17px;
+      margin-top: 3px;
+    }
+    .analysis-disclosure {
+      border-top: 1px solid var(--stroke-low);
+      margin-top: 20px;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+    .analysis-disclosure > summary {
+      min-height: 44px;
+      padding-block: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .analysis-disclosure > p {
+      color: var(--surface-fg-muted);
+      margin: 4px 0 16px;
+    }
+  }
+  @media (max-width: 599px) {
+    .match-analysis-dialog {
+      width: calc(100vw - 12px);
+      max-width: calc(100vw - 12px);
+      max-height: calc(100dvh - 12px);
+      padding: 20px 16px;
+      margin: auto;
+      border-radius: 6px;
+    }
+    .match-analysis-dialog .analysis-market-row {
+      grid-template-columns: 30px minmax(0, 1fr);
+      gap: 12px;
+    }
+    .match-analysis-dialog .analysis-market-numbers {
+      grid-column: 2;
+      display: flex;
+      gap: 24px;
+    }
+    .match-analysis-dialog .analysis-header h2 {
+      font-size: 24px;
+    }
+    .match-analysis-dialog .analysis-header > button {
+      padding-inline: 8px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .match-analysis-dialog * {
+      transition: none !important;
+    }
+  }
+}

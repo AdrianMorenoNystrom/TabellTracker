@@ -174,7 +174,7 @@ const { browser, device, players } = require('./fixture.cjs');
       () =>
         !document
           .querySelectorAll('article.match')[1]
-          .querySelector('button')
+          .querySelector('.tips button')
           .getAttribute('aria-checked')
           .includes('true'),
     );

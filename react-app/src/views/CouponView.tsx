@@ -1,5 +1,5 @@
 import { SelectControl, SelectOption } from '../components/ui';
-import { Fragment, type CSSProperties } from 'react';
+import { Fragment, lazy, Suspense, useState, type CSSProperties } from 'react';
 import { Checkbox } from '@svenskaspel/ui/react/checkbox';
 import { Input } from '@svenskaspel/ui/react/input';
 import { Action, asDOMEvent, attributeValue, inputValue, pipe, Sign } from '../components/ui';
@@ -7,11 +7,22 @@ import { useServices } from '../core/context';
 import { useModel } from '../core/hooks';
 import { CouponModel } from '../models/CouponModel';
 import { SettledView } from './SettledView';
+import '../match-analysis/trigger.scss';
+const MatchAnalysis = lazy(() =>
+  import('../match-analysis/Panel').then((m) => ({ default: m.MatchAnalysis })),
+);
 
 export function CouponView() {
   const s = useServices();
   const c = useModel(() => new CouponModel(s.auth, s.live, s.recap, s.router, s.dialog));
   const draw = c.draw;
+  const [analysis, setAnalysis] = useState<{ draw: number; event: number; matchId: string } | null>(
+    null,
+  );
+  const analysed =
+    analysis?.draw === draw?.draw_number
+      ? c.events.find((e) => e.event_number === analysis?.event && e.match_id === analysis?.matchId)
+      : undefined;
   return (
     <div className="view-CouponView">
       <main className="coupon">
@@ -361,9 +372,22 @@ export function CouponView() {
                         <span className="number">{['', event.event_number, ''].join('')}</span>
                         <div className="match-info">
                           <h2 id={'match-' + event.event_number}>
-                            {['', event.home_team, ' '].join('')}
-                            <span>{'–'}</span>
-                            {[' ', event.away_team, ''].join('')}
+                            <button
+                              type="button"
+                              className="match-analysis-trigger"
+                              aria-label={`Analysera ${event.home_team} – ${event.away_team}`}
+                              onClick={() =>
+                                setAnalysis({
+                                  draw: draw.draw_number,
+                                  event: event.event_number,
+                                  matchId: event.match_id,
+                                })
+                              }
+                            >
+                              {['', event.home_team, ' '].join('')}
+                              <span>{'–'}</span>
+                              {[' ', event.away_team, ''].join('')}
+                            </button>
                           </h2>
                           <div
                             title={attributeValue(
@@ -724,6 +748,22 @@ export function CouponView() {
           </>
         ) : null}
       </main>
+      {analysed && draw && (
+        <Suspense>
+          <MatchAnalysis
+            key={JSON.stringify([
+              draw.draw_number,
+              analysed.match_id,
+              analysed.kickoff,
+              analysed.home_team,
+              analysed.away_team,
+              analysed.league,
+            ])}
+            event={analysed}
+            onClose={() => setAnalysis(null)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

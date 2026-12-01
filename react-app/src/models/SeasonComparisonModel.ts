@@ -14,6 +14,7 @@ import {
 } from '../../../src/app/utils/player-performance';
 import { calculatePlacementHistory } from '../../../src/app/utils/standings';
 import { ApiService } from '../services/api.service';
+import { latestSeason } from '../core/seasons';
 Chart.register(...registerables);
 export class SeasonComparisonModel extends Model {
   readonly formWindowSize = FORM_WINDOW_SIZE;
@@ -143,7 +144,7 @@ export class SeasonComparisonModel extends Model {
   }
 
   public loadSeasonComparison(seasons: Season[]) {
-    const current = seasons.find((season) => season.isCurrent);
+    const current = latestSeason(seasons);
 
     if (!current) {
       this.error = 'Ingen aktuell säsong är konfigurerad.';
