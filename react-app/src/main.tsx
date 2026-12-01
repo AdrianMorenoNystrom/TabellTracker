@@ -1,11 +1,11 @@
+import './styles.scss';
+import './theme.css';
 import { inject } from '@vercel/analytics';
 import { lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { App } from './App';
 import { createSupabaseClient, projectConfig } from './services/supabase.client';
-import './styles.scss';
-import './theme.css';
 if (import.meta.env.PROD)
   inject({
     beforeSend: (event) => (new URL(event.url).pathname.startsWith('/join') ? null : event),

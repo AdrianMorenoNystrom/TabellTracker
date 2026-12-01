@@ -4,12 +4,13 @@ import { SelectControl, SelectOption } from '../components/ui';
 import { avatarColor } from '../../../src/app/utils/avatar-color';
 import { compareRivals, percent, rate, records } from './statistics';
 import type { ExperienceData, MetricRecord, SeasonHistory } from './types';
+import { useSeasonFilter } from './hooks';
 
 export function Rivals({ data, histories }: { data: ExperienceData; histories: SeasonHistory[] }) {
   const [a, setA] = useState(data.players[0]?.id),
     [b, setB] = useState(data.players[1]?.id),
-    [season, setSeason] = useState('all'),
     [point, setPoint] = useState<number | null>(null);
+  const [season, setSeason] = useSeasonFilter(histories.map((h) => h.season));
   const rounds = useMemo(
     () =>
       histories

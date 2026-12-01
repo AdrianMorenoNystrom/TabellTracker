@@ -20,11 +20,13 @@ export interface ArchiveEvent {
   home_team: string;
   away_team: string;
   league: string | null;
+  country?: string | null;
+  competition_id?: string | number | null;
   kickoff: string | null;
   player_id: number | null;
   cancelled: boolean;
-  pick: { pick: string; match_id: string } | null;
-  result: { outcome: string; match_id: string } | null;
+  pick: { pick: string; match_id: string; revision?: number; updated_at?: string } | null;
+  result: { outcome: string; match_id: string; updated_at?: string; manual?: boolean } | null;
 }
 export interface ExperienceData {
   players: Person[];

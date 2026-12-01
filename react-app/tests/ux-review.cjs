@@ -85,7 +85,7 @@ const { browser, device, players, stats } = require('./fixture.cjs');
     await page.locator('.performance-card').nth(3).waitFor();
     await page.getByRole('button', { name: 'Ingen', exact: true }).click();
     assert.equal(await page.locator('.performance-card').count(), 0);
-    await page.getByRole('button', { name: 'Alla', exact: true }).click();
+    await page.locator('.player-picker').getByRole('button', { name: 'Alla', exact: true }).click();
     assert.equal(await page.locator('.performance-card').count(), 4);
     for (const width of [320, 375, 768, 1440]) {
       await page.setViewportSize({ width, height: 1000 });

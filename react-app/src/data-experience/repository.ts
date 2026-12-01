@@ -4,8 +4,8 @@ import { ROUND_SELECT, mapRound, type RawRound } from '../services/round-query';
 import type { ArchiveDraw, ArchiveEvent, ExperienceData, Person } from './types';
 
 export const ARCHIVE_SELECT = `draw_number,season_id,round_number,round_id,status,reg_close_time,
-  live_events(event_number,match_id,home_team,away_team,league,kickoff,player_id,cancelled,
-    live_picks(pick,match_id),live_results(outcome,match_id))`;
+  live_events(event_number,match_id,home_team,away_team,league,country,kickoff,player_id,cancelled,
+    live_picks(pick,match_id,revision,updated_at),live_results(outcome,match_id,updated_at,manual))`;
 const one = <T>(value: T | T[] | null): T | null =>
   Array.isArray(value) ? (value[0] ?? null) : value;
 

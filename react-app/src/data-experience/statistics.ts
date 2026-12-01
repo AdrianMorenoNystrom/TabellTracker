@@ -139,7 +139,10 @@ export function prepareHistory(data: ExperienceData) {
   };
 }
 
-export function matchFacts(data: ExperienceData) {
+export function matchFacts(
+  data: ExperienceData,
+  { includeClosedResults = false, now = Date.now() } = {},
+) {
   const players = new Set(data.players.map((p) => p.id));
   const facts: MatchFact[] = [];
   let missing = 0;
@@ -148,7 +151,11 @@ export function matchFacts(data: ExperienceData) {
     (d) => !d.events.some((e) => e.match_id?.startsWith('dev-test-')),
   );
   for (const d of realDraws) {
-    if (d.status !== 'settled') continue;
+    if (
+      d.status !== 'settled' &&
+      !(includeClosedResults && d.status === 'locked' && Date.parse(d.reg_close_time) <= now)
+    )
+      continue;
     const seen = new Set<number>();
     for (const e of d.events) {
       if (seen.has(e.event_number)) {

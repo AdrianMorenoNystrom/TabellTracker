@@ -93,13 +93,17 @@ const { browser, device, stats } = require('./fixture.cjs');
       if (react) await page.getByText('Ligan i siffror', { exact: true }).click();
       await page.getByText('Jämför säsonger', { exact: true }).waitFor();
       await page.getByText('Senaste 4-läggaren', { exact: true }).waitFor();
+      await page.locator('app-data,.view-DataView').locator('.comparison').waitFor();
       reports.at(-1).data = await semantic(page.locator('app-data,.view-DataView'));
       await page.getByText('Spelare och form', { exact: true }).click();
       await page.locator('.performance-card').nth(3).waitFor();
       reports.at(-1).performance = await semantic(page.locator('.performance-grid'));
       await page.getByRole('button', { name: 'Ingen', exact: true }).click();
       assert.equal(await page.locator('.performance-card').count(), 0);
-      await page.getByRole('button', { name: 'Alla', exact: true }).click();
+      await page
+        .locator('.player-picker')
+        .getByRole('button', { name: 'Alla', exact: true })
+        .click();
       assert.equal(await page.locator('.performance-card').count(), 4);
       await page.getByText('Placeringar', { exact: true }).click();
       await page.getByText('Placering över tid · 2026/27', { exact: false }).waitFor();

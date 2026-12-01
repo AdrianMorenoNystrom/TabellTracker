@@ -1,0 +1,22 @@
+@layer components {
+  .match-info h2 .match-analysis-trigger {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    min-height: 44px;
+    cursor: pointer;
+    line-height: inherit;
+  }
+  .match-analysis-trigger:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .match-analysis-trigger:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+}
