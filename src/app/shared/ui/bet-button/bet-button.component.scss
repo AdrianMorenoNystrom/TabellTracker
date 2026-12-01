@@ -1,0 +1,30 @@
+@use '../../../../styles/components' as ui;
+@use '../../../../styles/tokens' as tokens;
+
+:host {
+  @include tokens.theme;
+  @include ui.control;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 44px;
+  padding: var(--st-space-2, 8px) 0;
+  border: 1px solid var(--st-primary, #004077);
+  background: var(--st-surface, #fff);
+  color: var(--st-primary, #004077);
+  font-family: var(--st-font-family, Arial, sans-serif);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+:host(.selected) { background: var(--st-primary, #004077); color: var(--st-on-primary, #fff); border-color: var(--st-primary, #004077); }
+@media (hover: hover) {
+  :host(:hover:not(:disabled)) { background: var(--st-surface-alt); border-color: var(--st-primary); }
+  :host(.selected:hover:not(:disabled)) { background: var(--st-primary-hover); }
+}
+:host(:active:not(:disabled)) { background: var(--st-disabled); border-color: var(--st-primary); }
+:host(.selected:active:not(:disabled)) { background: var(--st-primary-pressed); }
+:host(:focus-visible) { @include ui.focus; position: relative; z-index: 1; }
+:host(:disabled) { cursor: default; }
+:host(:disabled:not(.selected):not(.read-only)) { background: var(--st-surface); border-color: var(--st-border); color: var(--st-disabled-text); }

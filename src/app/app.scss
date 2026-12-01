@@ -1,7 +1,11 @@
 ﻿.navbar {
-  background-color: var(--primary-color);
+  background-color: #004077;
   color: whitesmoke;
   padding: 0 2rem;
+}
+@media (max-width: 600px) {
+  .actions { width: 100%; flex-wrap: nowrap; }
+  .actions > button[routerLink] { min-width: 0; flex: 1; padding-inline: 8px; }
 }
 
 .toolbar-content {
@@ -24,8 +28,19 @@
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.25rem;
 }
+.actions > button[routerLink] {
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  min-height: 44px;
+  border-bottom: 3px solid transparent;
+  border-radius: 0 !important;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.actions > button[routerLink].active-link { border-bottom-color: #fff; }
+.actions > button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .active-link {
   font-weight: bold;
 }
@@ -69,7 +84,7 @@
   }
 
   .actions{
-    gap: 0.7rem;
+    gap: 0.25rem;
   }
 
   .navbar{

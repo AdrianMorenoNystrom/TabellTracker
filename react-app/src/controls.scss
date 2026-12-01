@@ -1,0 +1,53 @@
+﻿// Only layout belongs here. Nova supplies component colours, shape and states.
+.app-shell .toggle-group {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.app-shell .view-TotalScoreView .view-toggle .toggle-group {
+  width: 100%;
+  flex-wrap: nowrap;
+}
+.app-shell .view-TotalScoreView .view-toggle .toggle-group button {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.app-shell .view-TotalScoreView .player-picker .toggle-group {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+}
+.app-shell .view-TotalScoreView .player-picker .toggle-group button {
+  width: 100%;
+}
+.app-shell .player-management ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.app-shell .player-management li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+}
+.app-shell .admin-page [data-slot='card'] {
+  padding: 20px;
+  margin: 20px 0;
+}
+.app-shell .view-RoundsView .sort-field > div,
+.app-shell .view-RoundsView .sort-field select {
+  width: 100%;
+}
+@media (max-width: 600px) {
+  .app-shell .panels {
+    padding: 12px;
+    gap: 16px;
+  }
+  .app-shell .view-TotalScoreView .view-toggle .toggle-group button {
+    padding-inline: 5px;
+  }
+  .app-shell .view-TotalScoreView .player-picker .toggle-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

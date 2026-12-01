@@ -1,0 +1,128 @@
+.legacy-snapshot {
+  .wrap {
+    width: min(600px, 90vw);
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .header h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 70vh;
+    overflow: auto;
+    margin: 0.3rem;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    border-radius: 12px;
+    background: var(--surface-standard);
+    padding: 0.1rem;
+  }
+
+  .left {
+    min-width: 0;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .no {
+    width: 32px;
+    font-weight: 800;
+    opacity: 0.7;
+  }
+
+  .teams {
+    min-width: 0;
+    display: flex;
+    gap: 2px;
+    align-items: center;
+    font-weight: 650;
+  }
+  .teams .home,
+  .teams .away {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 140px;
+    font-size: 0.8rem;
+  }
+  .teams .vs {
+    opacity: 0.5;
+  }
+
+  .mini-1x2 {
+    display: grid;
+    grid-template-columns: repeat(3, 28px);
+    gap: 6px;
+  }
+  .mini-1x2.locked .cell {
+    opacity: 1;
+  }
+
+  .cell {
+    height: 26px;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    font-size: 0.9rem;
+    background: transparent;
+  }
+  .cell.mine {
+    background: var(--primary);
+    color: white;
+    border-color: transparent;
+  }
+  .cell.other {
+    background: rgba(14, 165, 233, 0.3);
+    border-color: rgba(14, 165, 233, 0.35);
+  }
+
+  .close-button {
+    margin-top: 0.2rem;
+    background-color: var(--important);
+    align-self: center;
+    color: white;
+  }
+
+  @media (min-width: 600px) {
+    .teams .home,
+    .teams .away {
+      font-size: 1rem;
+    }
+  }
+}
+.avatar-chip {
+  padding: 0.3rem;
+  border-radius: 13%;
+  align-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 600;
+  background: var(--primary);
+  color: var(--primary-fg);
+  user-select: none;
+}

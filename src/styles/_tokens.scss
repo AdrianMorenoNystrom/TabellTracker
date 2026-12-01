@@ -1,0 +1,49 @@
+// Stryktipstabellen tokens. Scoped opt-in; never applied to :root.
+// Primary is verified in the public Stryktipset brand reference. Other values
+// are our proposed palette. See docs/DESIGN_SYSTEM.md for provenance.
+$compact: 600px;
+$wide: 1024px;
+$primary: #004077;
+$surface: #ffffff;
+$surface-alt: #f3f6f9;
+$border: #d6dfe7;
+$control-border: #7c8d9e;
+$focus: #0057b8;
+$text: #152b40;
+$text-secondary: #526576;
+$disabled-text: #5c6d7c;
+$success: #12633c;
+$error: #a12c30;
+
+@mixin compact {
+  @media (width < $compact) { @content; }
+}
+
+@mixin wide {
+  @media (width >= $wide) { @content; }
+}
+
+@mixin theme {
+  --st-primary: #{$primary};
+  --st-primary-hover: #003562;
+  --st-primary-pressed: #002a50;
+  --st-surface: #{$surface};
+  --st-surface-alt: #{$surface-alt};
+  --st-border: #{$border};
+  --st-control-border: #{$control-border};
+  --st-text: #{$text};
+  --st-text-secondary: #{$text-secondary};
+  --st-disabled: #e8edf2;
+  --st-disabled-text: #{$disabled-text};
+  --st-success: #{$success};
+  --st-error: #{$error};
+  --st-error-surface: #fff1f1;
+  --st-focus: #{$focus};
+  --st-on-primary: #ffffff;
+  --st-space-1: 4px;
+  --st-space-2: 8px;
+  --st-space-3: 12px;
+  --st-radius: 0px;
+  --st-control-size: 44px;
+  --st-font-family: Arial, Helvetica, sans-serif;
+}

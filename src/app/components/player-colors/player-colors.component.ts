@@ -1,11 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
 import { avatarColor, resetAvatarColors, setAvatarColor } from '../../utils/avatar-color';
+import { AppButtonComponent } from '../../shared/ui/app-button/app-button.component';
 
 @Component({
   standalone: true,
   selector: 'app-player-colors',
-  imports: [MatDialogModule],
+  imports: [MatDialogModule, AppButtonComponent],
   templateUrl: './player-colors.component.html',
   styleUrl: './player-colors.component.scss',
 })

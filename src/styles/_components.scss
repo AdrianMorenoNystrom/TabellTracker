@@ -1,0 +1,25 @@
+@mixin control {
+  box-sizing: border-box;
+  font: inherit;
+  border-radius: var(--st-radius, 0);
+  min-height: var(--st-control-size, 44px);
+  touch-action: manipulation;
+}
+
+@mixin focus {
+  outline: 3px solid var(--st-focus, #0057b8);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px var(--st-surface, #fff);
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

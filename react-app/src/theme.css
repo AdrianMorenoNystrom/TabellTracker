@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+@source '../node_modules/@svenskaspel/ui';
+@import '@svenskaspel/ui/tailwind/base.css';
+@import '@svenskaspel/ui/tailwind/stryktipset.css';
+/* Original brand assets and proprietary font styles are deliberately not imported. */
+@theme {
+  --default-font-family: Arial, Helvetica, sans-serif;
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+@layer legacy {
+  .theme-stryktipset-light {
+    --primary-color: var(--primary);
+    --secondary-color: var(--surface-standard);
+    --page-background: var(--surface-base);
+    color: var(--surface-fg);
+  }
+}

@@ -1,0 +1,162 @@
+.view-OverviewView {
+  & {
+    display: block;
+    color: var(--surface-fg);
+    background: var(--surface-standard);
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .overview {
+    display: flex;
+    flex-direction: column;
+    max-height: 100dvh;
+    padding: 12px;
+    font-size: 12px;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--primary);
+  }
+
+  p {
+    margin: 4px 0;
+  }
+
+  button {
+    flex-shrink: 0;
+  }
+
+  .system:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: -3px;
+  }
+
+  .metadata {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 8px;
+    color: var(--surface-fg-muted);
+    font-size: 10px;
+    margin: 4px 0 8px;
+  }
+
+  .players {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-bottom: 8px;
+  }
+
+  .players span {
+    border-left: 3px solid;
+    padding-left: 5px;
+  }
+
+  .system {
+    min-height: 0;
+    overflow: auto;
+    border-top: 2px solid var(--primary);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .sign-column {
+    width: 40px;
+  }
+
+  thead {
+    color: var(--surface-fg-muted);
+    font-size: 11px;
+  }
+
+  thead th {
+    padding: 4px;
+  }
+
+  thead th:first-child {
+    text-align: left;
+  }
+
+  tbody tr {
+    height: 36px;
+    border-bottom: 1px solid var(--stroke-medium);
+  }
+
+  tbody tr:nth-child(even) {
+    background: var(--surface-base);
+  }
+
+  tbody th {
+    border-left: 3px solid var(--player-color);
+    font-weight: 400;
+    text-align: left;
+    padding: 3px 4px;
+  }
+
+  .match-name {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .number {
+    flex: 0 0 18px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--primary);
+  }
+
+  .teams {
+    min-width: 0;
+  }
+
+  .teams span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 3px;
+    text-align: center;
+  }
+
+  .incomplete {
+    flex-shrink: 0;
+    padding: 6px 0 0;
+    color: var(--attention-variant-fg);
+  }
+
+  @media (max-width: 360px) {
+    .overview {
+      padding: 8px;
+    }
+    .sign-column {
+      width: 34px;
+    }
+    .players {
+      gap: 8px;
+    }
+  }
+}

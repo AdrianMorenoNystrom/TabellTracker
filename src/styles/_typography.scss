@@ -1,0 +1,12 @@
+// Opt-in helper using the coupon's existing system font. No global font reset.
+@mixin scope {
+  font-family: var(--st-font-family, Arial, sans-serif);
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+
+  *, *::before, *::after { box-sizing: border-box; }
+  // Overrides the existing global * { font-family: Phudu } only in this scope.
+  * { font-family: inherit; }
+}

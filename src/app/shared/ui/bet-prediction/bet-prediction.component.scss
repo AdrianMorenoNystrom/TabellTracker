@@ -1,0 +1,25 @@
+@use '../../../../styles/components' as ui;
+@use '../../../../styles/tokens' as tokens;
+
+:host {
+  @include tokens.theme;
+  @include ui.control;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  padding: 0;
+  border: 1px solid var(--st-control-border, #7c8d9e);
+  background: var(--st-surface, #fff);
+  color: var(--st-text-secondary, #526576);
+  font-family: var(--st-font-family, Arial, sans-serif);
+  font-size: var(--st-font-value, 18px);
+  font-weight: 750;
+  line-height: 1;
+}
+:host([data-size='compact']) { min-width: 0; min-height: 28px; height: 28px; font-size: 15px; }
+:host([data-state='selected']) { background: var(--st-primary, #004077); border-color: var(--st-primary, #004077); color: var(--st-on-primary, #fff); }
+:host([data-state='correct']) { background: var(--st-success, #12633c); border-color: var(--st-success, #12633c); color: var(--st-on-primary, #fff); }
+:host([data-state='incorrect']) { background: var(--st-error-surface, #fff1f1); border-color: var(--st-error, #a12c30); color: var(--st-error, #a12c30); }
+* { font-family: inherit; }
+.outcome { position: absolute; right: 4px; top: 3px; font-size: 12px; }

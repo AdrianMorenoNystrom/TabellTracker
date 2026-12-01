@@ -1,0 +1,110 @@
+.app-shell {
+  .navbar {
+    background-color: var(--primary);
+    color: var(--primary-fg);
+    padding: 0 2rem;
+  }
+  @media (max-width: 600px) {
+    .actions {
+      width: 100%;
+      flex-wrap: nowrap;
+    }
+    .actions > button[routerLink] {
+      min-width: 0;
+      flex: 1;
+      padding-inline: 8px;
+    }
+  }
+
+  .toolbar-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 1.5rem;
+  }
+
+  .brand {
+    margin: 0;
+    font-size: 2rem;
+    font-family: 'Phudu', sans-serif;
+    font-weight: 800;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .actions > button[routerLink] {
+    background: transparent;
+    color: inherit;
+    box-shadow: none;
+    min-height: 44px;
+    border-bottom: 3px solid transparent;
+    border-radius: 0 !important;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .actions > button[routerLink].active-link {
+    border-bottom-color: var(--primary-fg);
+  }
+  .actions > button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+  .active-link {
+    font-weight: bold;
+  }
+  /* Responsive two-panel layout: centered column with breathing room */
+  .panels {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    align-items: stretch;
+    max-width: 1200px;
+    margin: 0 auto 2rem;
+  }
+
+  .panel {
+    flex: 1 1 50%;
+    min-width: 0; /* allow content to shrink in flexbox */
+  }
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 45, 41, 0.7);
+    color: var(--primary-fg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.3rem;
+    font-weight: 600;
+    font-size: 1.5rem;
+  }
+
+  /* Stack on small screens */
+  @media (max-width: 992px) {
+    .panels {
+      flex-direction: column;
+      max-width: min(720px, 100%);
+    }
+
+    .actions {
+      gap: 0.25rem;
+    }
+
+    .navbar {
+      height: 100%;
+      padding: 1.2rem;
+    }
+
+    .toolbar-content {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+}

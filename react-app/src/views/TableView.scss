@@ -1,0 +1,159 @@
+﻿.view-TableView {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  .standings-card {
+    container: standings / inline-size;
+    overflow: hidden;
+  }
+  .standings-heading {
+    padding: 20px 16px;
+  }
+  h2 {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.3;
+  }
+  h2 span {
+    display: block;
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 400;
+  }
+  .player-table {
+    table-layout: fixed;
+  }
+  th:first-child {
+    width: 27%;
+  }
+  th:nth-child(2) {
+    width: 19%;
+  }
+  th:nth-child(3) {
+    width: 20%;
+  }
+  th:last-child {
+    width: 34%;
+  }
+  .table-sort {
+    width: 100%;
+    justify-content: flex-start;
+    text-align: left;
+  }
+  .sort-indicator {
+    flex-shrink: 0;
+    width: 5px;
+    height: 5px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+  }
+  th[aria-sort='ascending'] .sort-indicator {
+    transform: rotate(225deg);
+  }
+  .player-profile-link {
+    max-width: 100%;
+    text-align: left;
+  }
+  .score-cell strong {
+    font-size: 22px;
+  }
+  .placement-change {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+  }
+  .season-summary {
+    display: block;
+  }
+  .accuracy-comparison {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 5px;
+  }
+  .accuracy-comparison strong {
+    font-size: 16px;
+  }
+  .accuracy-comparison span {
+    font-size: 12px;
+  }
+  .raw-score {
+    display: block;
+    margin: 4px 0 7px;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .mobile-player-list {
+    display: none;
+  }
+  @container standings (max-width: 450px) {
+    .desktop-table-scroll {
+      display: none;
+    }
+    .mobile-player-list {
+      display: grid;
+      gap: 8px;
+      padding: 0 12px 12px;
+    }
+    .mobile-player-card {
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      width: 100%;
+      padding: 16px;
+      text-align: left;
+    }
+    .mobile-rank {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      align-self: start;
+      padding-top: 4px;
+      text-align: center;
+    }
+    .mobile-player-name {
+      min-width: 0;
+    }
+    .mobile-player-name strong {
+      overflow-wrap: anywhere;
+    }
+    .mobile-score {
+      display: grid;
+      text-align: right;
+      gap: 2px;
+    }
+    .mobile-score strong {
+      font-size: 24px;
+      line-height: 1;
+    }
+    .mobile-score > span {
+      font-size: 11px;
+    }
+    .mobile-comparison {
+      grid-column: 2 / -1;
+      display: block;
+    }
+    .comparison-label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 11px;
+    }
+    .season-summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 3px 8px;
+    }
+    .accuracy-comparison {
+      grid-column: 1;
+    }
+    .season-form {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: center;
+    }
+    .raw-score {
+      grid-column: 1;
+      margin: 0;
+    }
+  }
+}
